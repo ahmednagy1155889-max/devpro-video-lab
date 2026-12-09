@@ -1,0 +1,25 @@
+name: signup-lab
+on:
+  workflow_dispatch:
+    inputs:
+      job: { required: true, type: string }
+      site: { required: true, type: string }
+      name: { required: true, type: string }
+      email: { required: true, type: string }
+      chat_id: { required: true, type: string }
+      pw_token: { required: true, type: string }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q playwright && playwright install --with-deps chromium
+      - run: python3 signup.py
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          SITE: ${{ inputs.site }}
+          NAME: ${{ inputs.name }}
+          EMAIL: ${{ inputs.email }}
+          CHAT_ID: ${{ inputs.chat_id }}
+          PW_TOKEN: ${{ inputs.pw_token }}
